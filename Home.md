@@ -7,4 +7,16 @@ Queues are operated on by threads. Tensorflow allows creation of threadpools usi
 
 ## Implementation on Tensorflow 
 
+To create a queue initialize the queuerunner to perfrom specific operations using threads. as in 
+    `Qurun = tf.train.QueueRunner(queue,[enqueue_operation]*2). This holds the list of operations that the threads have to perform. These co
 
+    def createqueue(job_index):
+    queue = tf.FIFOQueue(50,tf.float32)
+    return queue
+    ###create a random vector of 50 samples to enqueue into the shared queue
+    
+    randi = tf.random_normal(shape=[50,1],mean=0)
+    queue = createqueue(3)
+    enqueue_operation = queue.enqueue_many(randi)
+    queues = queue.dequeue()
+    Qurun = tf.train.QueueRunner(queue,[enqueue_operation]*2)
