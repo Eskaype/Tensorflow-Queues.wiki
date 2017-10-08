@@ -4,6 +4,8 @@ Welcome to the Tensorflow-Queues wiki!
 Queues are operated on by threads. Tensorflow allows creation of threadpools using `QueueRunner`. QueueRunner creates threads which remain in idle state like in a threadpool. These threads operate on the same queue. 
  `Queue is locked by a thread when a dequeue operation is called on an empty queue`. Which calls for the need of a `Coordinater` this reports any exception raised in the queue and makes sure all threads stop together.
 
+A usefull application in Computer vision is where several images and their annotations need to be accessed.
+http://warmspringwinds.github.io/tensorflow/tf-slim/2016/12/21/tfrecords-guide/
 
 ## Implementation on Tensorflow 
 
@@ -25,5 +27,7 @@ i) To create a queue initialize the queuerunner to perfrom specific operations u
 ii) create_thread() starts the threads running in parallel 
 
      for proc in processes:
-         roc.start()
+         proc.start()
+iii) Every thread requests the coordinator to stop the thread. The coordinator creates a queue to hold the threads that have requested for stop and stops all threads simulataneously.
+
 
